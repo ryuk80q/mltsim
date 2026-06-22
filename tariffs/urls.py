@@ -1,0 +1,13 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.home, name='home'),
+    path('services/', views.services, name='services'),
+    path('support/', views.support, name='support'),
+    path('about/', views.about, name='about'),
+    path('login/', views.login_view, name='login'),
+    path('register/', views.register_view, name='register'),
+    path('logout/', views.logout_view, name='logout'),
+    path('cabinet/', views.cabinet_view, name='cabinet'),
+]

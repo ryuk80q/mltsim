@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Услуги | MLTsim</title>
+
+    <!-- Шрифт Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5.3.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        /* Общие стили — копия из home.html */
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* === АНИМАЦИИ ПОЯВЛЕНИЯ === */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Классы для анимаций с задержками */
+        .animate-fade-down {
+            animation: fadeInDown 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .animate-fade-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .animate-scale-in {
+            animation: scaleIn 0.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        /* Задержки для каскадного появления */
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+        .delay-600 { animation-delay: 0.6s; }
+        .delay-700 { animation-delay: 0.7s; }
+        .delay-800 { animation-delay: 0.8s; }
+        .delay-900 { animation-delay: 0.9s; }
+        .delay-1000 { animation-delay: 1.0s; }
+
+        :root {
+            --primary-gradient-start: #6a11cb;
+            --primary-gradient-end: #2575fc;
+            --primary-accent: #8a2be2;
+            --secondary-bg: #ffffff;
+            --light-bg: #f8f9fa;
+            --border-color: #e6e9ef;
+            --text-primary: #2d3748;
+            --text-secondary: #718096;
+            --success-color: #48bb78;
+            --danger-color: #e53e3e;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 12px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Шапка — копия */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-gradient-start), var(--primary-gradient-end));
+            box-shadow: var(--shadow);
+            padding: 0.75rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.75rem;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            color: white !important;
+            text-decoration: none;
+        }
+
+        .navbar-brand span {
+            display: inline-block;
+        }
+
+        .navbar-brand .highlight {
+            background: linear-gradient(135deg, var(--primary-accent), #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.85) !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: color 0.2s ease-in-out;
+        }
+
+        .nav-link:hover {
+            color: white !important;
+        }
+
+        .account-btn-container {
+            margin-left: 1rem;
+        }
+
+        .btn-account {
+            background: white;
+            color: var(--primary-gradient-start);
+            border: none;
+            font-weight: 600;
+            padding: 0.5rem 1.25rem;
+            border-radius: 8px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .btn-account:hover {
+            background: #f0f0f0;
+            color: var(--primary-gradient-start);
+        }
+
+        /* Заголовок секции */
+        .section-title {
+            font-weight: 700;
+            font-size: 2.5rem;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--primary-gradient-start), var(--primary-gradient-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Карточки услуг — ОБНОВЛЕНО ПОД СКРИНШОТ */
+        .service-card {
+            background-color: var(--secondary-bg);
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            transition: all 0.3s ease, transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .service-header {
+            padding: 1.5rem 1.5rem 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .service-name {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .service-features {
+            padding: 1.5rem 0;
+            flex-grow: 1;
+        }
+
+        /* — ВАЖНО: убираем justify-content, делаем всё слева — как на скрине — */
+        .service-feature {
+            display: block;
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+
+        .service-feature strong {
+            font-weight: 700;
+            font-size: 1.3rem; /* Жирный и крупный — как на скрине */
+            color: var(--text-primary);
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .service-feature span {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            display: block;
+            font-weight: 400;
+        }
+
+        .service-activation {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin: 0.75rem 0 0;
+            font-style: italic;
+        }
+
+        .service-footer {
+            padding: 1rem 1.5rem;
+            background-color: #f8fafc;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .service-price {
+            font-weight: 700;
+            font-size: 2rem;
+            color: var(--text-primary);
+        }
+
+        .service-price-unit {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        .btn-service {
+            background: linear-gradient(135deg, var(--primary-gradient-start), var(--primary-gradient-end));
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            border-radius: 12px;
+            width: 100%;
+            margin-top: 0.75rem;
+            transition: opacity 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-service::before {
+            content: "→ ";
+            margin-right: 0.5rem;
+        }
+
+        .btn-service:hover {
+            opacity: 0.9;
+            color: white;
+        }
+
+        /* Стили для модальных окон */
+        .modal-content {
+            border-radius: 16px;
+            border: none;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .modal-header {
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.5rem 1.5rem 1rem;
+        }
+
+        .modal-title {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        .modal-body strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .modal-body a {
+            color: var(--primary-gradient-end);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .modal-body a:hover {
+            text-decoration: underline;
+        }
+
+        .modal-footer {
+            border-top: 1px solid var(--border-color);
+            padding: 1rem 1.5rem;
+            justify-content: center;
+        }
+
+        .btn-close {
+            background: transparent;
+            border: none;
+            font-size: 1.5rem;
+            opacity: 0.5;
+            transition: opacity 0.2s;
+        }
+
+        .btn-close:hover {
+            opacity: 1;
+        }
+
+        /* Подвал — копия */
+        footer {
+            background: linear-gradient(135deg, var(--primary-gradient-start), var(--primary-gradient-end));
+            color: white;
+            padding: 2rem 0 1rem;
+            margin-top: auto;
+        }
+
+        footer p {
+            margin-bottom: 0;
+        }
+
+        /* Адаптивность — копия */
+        @media (max-width: 992px) {
+            .desktop-menu-links {
+                order: 2;
+                width: 100%;
+                margin-top: 0.5rem;
+            }
+            .account-btn-container {
+                order: 1;
+                width: 100%;
+                margin-left: 0;
+                margin-bottom: 0.5rem;
+            }
+        }
+
+        @media (min-width: 993px) {
+            .desktop-menu-links {
+                display: flex !important;
+            }
+            .account-btn-container {
+                display: block;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2rem;
+            }
+            .navbar-brand {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- ШАПКА -->
+    <header class="navbar navbar-expand-lg navbar-dark sticky-top animate-fade-down">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <span>M</span>
+                <span>L</span>
+                <span class="highlight">T</span>
+                <span>sim</span>
+            </a>
+
+            <div class="d-none d-lg-flex align-items-center animate-fade-in delay-300">
+                <ul class="navbar-nav mb-0 me-3 desktop-menu-links">
+                    <li class="nav-item"><a class="nav-link" href="/">Тарифы</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="#">Услуги</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/support">Поддержка</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">О компании</a></li>
+                </ul>
+                <div class="account-btn-container">
+                    <a href="{% url 'login' %}" class="btn btn-account">Личный кабинет</a>
+                </div>
+            </div>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Мобильное меню -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+        <div class="container-fluid bg-white p-4 rounded-bottom shadow-sm">
+            <ul class="navbar-nav flex-column">
+                <li class="nav-item"><a class="nav-link" href="/">Тарифы</a></li>
+                <li class="nav-item"><a class="nav-link active" href="#">Услуги</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Поддержка</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">О компании</a></li>
+                <li class="nav-item"><a href="#" class="btn btn-primary w-100 mt-2">Личный кабинет</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Основной контент -->
+    <main class="flex-grow-1">
+        <section class="py-5">
+            <div class="container text-center">
+                <h1 class="section-title animate-fade-up delay-200">Услуги</h1>
+                <p class="section-subtitle animate-fade-up delay-400">Дополнительные опции для вашего тарифа. Подключите за пару секунд.</p>
+            </div>
+        </section>
+
+        <section class="py-4">
+            <div class="container">
+                <div class="row g-4">
+                    <!-- Карточка 1: Безлимитный месяц -->
+                    <div class="col-lg-4 col-md-6 animate-scale-in delay-500">
+                        <div class="card service-card">
+                            <div class="service-header">
+                                <h3 class="service-name">Безлимитный месяц</h3>
+                            </div>
+                            <div class="service-features" style="padding: 1.5rem 1.5rem 0;">
+                                <div class="d-flex align-items-start gap-3 mb-3">
+                                    <strong style="font-weight:700; font-size:1.3rem;">∞ ГБ</strong>
+                                    <span style="font-size:0.85rem; color:var(--text-secondary);">интернет-трафик</span>
+                                </div>
+                                <div class="d-flex align-items-start gap-3 mb-3">
+                                    <strong style="font-weight:700; font-size:1.3rem;">30 дней</strong>
+                                    <span style="font-size:0.85rem; color:var(--text-secondary);">срок действия</span>
+                                </div>
+                                <div class="d-flex align-items-start gap-3 mb-3">
+                                    <strong style="font-weight:700; font-size:1.3rem;">*800*8#</strong>
+                                    <span style="font-size:0.85rem; color:var(--text-secondary);">команда активации</span>
+                                </div>
+                                <div class="service-activation" style="font-size:0.85rem; color:var(--text-secondary); font-style:italic; margin-top: 0.75rem;">
+                                    *Активируется сразу после оплаты*
+                                </div>
+                            </div>
+                            <div class="service-footer">
+                                <div class="service-price">800 <span class="service-price-unit">₽/мес</span></div>
+                                <button class="btn btn-service" data-bs-toggle="modal" data-bs-target="#modal1">Подробнее</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Карточка 2: Безлимит на сутки -->
+                    <div class="col-lg-4 col-md-6 animate-scale-in delay-600">
+                        <div class="card service-card">
+                            <div class="service-header">
+                                <h3 class="service-name">Безлимит на сутки</h3>
+                            </div>
+                            <div class="service-features" style="padding: 1.5rem 1.5rem 0;">
+                                <div class="d-flex align-items-start gap-3 mb-3">
+                                    <strong style="font-weight:700; font-size:1.3rem;">∞ ГБ</strong>
+                                    <span style="font-size:0.85rem; color:var(--text-secondary);">интернет-трафик</span>
+                                </div>
+                                <div class="d-flex align-items-start gap-3 mb-3">
+                                    <strong style="font-weight:700; font-size:1.3rem;">1 сутки</strong>
+                                    <span style="font-size:0.85rem; color:var(--text-secondary);">срок действия</span>
+                                </div>
+                                <div class="d-flex align-items-start gap-3 mb-3">
+                                    <strong style="font-weight:700; font-size:1.3rem;">*800*24#</strong>
+                                    <span style="font-size:0.85rem; color:var(--text-secondary);">команда активации</span>
+                                </div>
+                                <div class="service-activation" style="font-size:0.85rem; color:var(--text-secondary); font-style:italic; margin-top: 0.75rem;">
+                                    *Активируется сразу после оплаты*
+                                </div>
+                            </div>
+                            <div class="service-footer">
+                                <div class="service-price">35 <span class="service-price-unit">₽/сутки</span></div>
+                                <button class="btn btn-service" data-bs-toggle="modal" data-bs-target="#modal2">Подробнее</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Карточка 3: Гига+5 -->
+                    <div class="col-lg-4 col-md-6 animate-scale-in delay-700">
+                        <div class="card service-card">
+                            <div class="service-header">
+                                <h3 class="service-name">Гига+5</h3>
+                            </div>
+                            <div class="service-features" style="padding: 1.5rem 1.5rem 0;">
+                                <div class="d-flex align-items-start gap-3 mb-3">
+                                    <strong style="font-weight:700; font-size:1.3rem;">5 ГБ</strong>
+                                    <span style="font-size:0.85rem; color:var(--text-secondary);">интернет-трафик</span>
+                                </div>
+                                <div class="d-flex align-items-start gap-3 mb-3">
+                                    <strong style="font-weight:700; font-size:1.3rem;">30 дней</strong>
+                                    <span style="font-size:0.85rem; color:var(--text-secondary);">срок действия</span>
+                                </div>
+                                <div class="d-flex align-items-start gap-3 mb-3">
+                                    <strong style="font-weight:700; font-size:1.3rem;">*800*5#</strong>
+                                    <span style="font-size:0.85rem; color:var(--text-secondary);">команда активации</span>
+                                </div>
+                                <div class="service-activation" style="font-size:0.85rem; color:var(--text-secondary); font-style:italic; margin-top: 0.75rem;">
+                                    *Активируется сразу после оплаты*
+                                </div>
+                            </div>
+                            <div class="service-footer">
+                                <div class="service-price">180 <span class="service-price-unit">₽/мес</span></div>
+                                <button class="btn btn-service" data-bs-toggle="modal" data-bs-target="#modal3">Подробнее</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="py-5">
+            <div class="container">
+                <h2 class="text-center mb-4 fw-bold animate-fade-up delay-800" style="color: var(--text-primary);">Часто задаваемые вопросы</h2>
+                <div class="accordion animate-fade-up delay-900" id="faqAccordion">
+                    <div class="accordion-item border-0 shadow-sm rounded-3">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed fw-medium fs-5" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="false" aria-controls="faq1">
+                                Как подключить услугу?
+                            </button>
+                        </h2>
+                        <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body text-muted">
+                                Отправьте USSD-команду (*800*8#, *800*24# и др.) с вашего телефона — услуга активируется мгновенно.  
+                                Также вы можете подключить её в личном кабинете или через приложение MLTsim.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="animate-fade-in delay-1000">
+        <div class="container text-center">
+            <p>&copy; 2026 MLTsim. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНЫЕ ОКНА -->
+    
+    <!-- Модальное окно 1: Безлимитный месяц -->
+    <div class="modal fade" id="modal1" tabindex="-1" aria-labelledby="modal1Label" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modal1Label">Безлимитный месяц</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+                </div>
+                <div class="modal-body">
+                    <p>В рамках опции предоставляется неограниченный по объёму трафик доступ в интернет стоимостью <strong>800 руб./мес</strong>.</p>
+                    
+                    <p><strong>Для подключения/отключения опции воспользуйтесь:</strong></p>
+                    <ul class="list-unstyled mb-3">
+                        <li>• Личным кабинетом на сайте <a href="https://MLTsim.ru">https://MLTsim.ru</a></li>
+                        <li>• USSD запросом для подключения: <strong>*800*8#</strong></li>
+                    </ul>
+                    
+                    <p><strong>Срок действия:</strong> одного периода с момента подключения и до 23:59 оплаченных суток.</p>
+                    
+                    <p class="fst-italic mt-3"><small>Использование опции возможно только при оплаченной ежемесячной абонентской плате по тарифу</small></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно 2: Безлимит на сутки -->
+    <div class="modal fade" id="modal2" tabindex="-1" aria-labelledby="modal2Label" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modal2Label">Безлимит на сутки</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+                </div>
+                <div class="modal-body">
+                    <p>В рамках опции предоставляется неограниченный по объёму трафик доступ в интернет стоимостью <strong>35 руб./сутки</strong>.</p>
+                    
+                    <p><strong>Для подключения/отключения опции воспользуйтесь:</strong></p>
+                    <ul class="list-unstyled mb-3">
+                        <li>• Личным кабинетом на сайте <a href="https://MLTsim.ru">https://MLTsim.ru</a></li>
+                        <li>• USSD запросом для подключения: <strong>*800*24#</strong></li>
+                    </ul>
+                    
+                    <p><strong>Срок действия:</strong> одного периода с момента подключения и до 23:59 оплаченных суток.</p>
+                    
+                    <p class="fst-italic mt-3"><small>Использование опции возможно только при оплаченной ежемесячной абонентской плате по тарифу</small></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно 3: Гига+5 -->
+    <div class="modal fade" id="modal3" tabindex="-1" aria-labelledby="modal3Label" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modal3Label">Гига+5</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+                </div>
+                <div class="modal-body">
+                    <p>В рамках опции предоставляется дополнительный пакет интернета объёмом <strong>5 ГБ</strong> стоимостью <strong>180 руб./мес</strong>.</p>
+                    
+                    <p><strong>Для подключения/отключения опции воспользуйтесь:</strong></p>
+                    <ul class="list-unstyled mb-3">
+                        <li>• Личным кабинетом на сайте <a href="https://MLTsim.ru">https://MLTsim.ru</a></li>
+                        <li>• USSD запросом для подключения: <strong>*800*5#</strong></li>
+                    </ul>
+                    
+                    <p><strong>Срок действия:</strong> 30 дней с момента подключения.</p>
+                    
+                    <p class="fst-italic mt-3"><small>Использование опции возможно только при оплаченной ежемесячной абонентской плате по тарифу</small></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
